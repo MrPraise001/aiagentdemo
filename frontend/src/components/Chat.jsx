@@ -21,8 +21,10 @@ const Chat = () => {
     scrollToBottom();
   }, [messages]);
 
+  const API_BASE = import.meta.env.VITE_API_URL ?? '';
+
   useEffect(() => {
-    fetch('http://localhost:5000/api/faq')
+    fetch(`${API_BASE}/api/faq`)
       .then(res => res.json())
       .then(data => setFaqs(data))
       .catch(err => console.error('Failed to load FAQs:', err));
@@ -42,7 +44,7 @@ const Chat = () => {
 
   const processMessage = async (userMessage) => {
     try {
-      const response = await fetch('http://localhost:5000/api/chat', {
+      const response = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
